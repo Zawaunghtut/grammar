@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Grammar (၂၃) မျိုး ကဗျာသင်ခန်းစာ + Examples</title>
+    <style>
+        /* Academic Color Palette & Typography */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, 'Pyidaungsu', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #0f172a;
+            color: #ffffff;
+            text-align: center;
+            padding: 45px 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26pt;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            margin: 12px 0 0 0;
+            font-size: 13pt;
+            color: #94a3b8;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        /* Search Section */
+        .search-container {
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            margin-bottom: 35px;
+            background: transparent;
+        }
+        
+        .search-wrapper {
+            display: flex;
+            align-items: center;
+            background: #ffffff;
+            border-radius: 50px;
+            border: 2px solid #cbd5e1;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+        
+        .search-wrapper:focus-within {
+            border-color: #0d9488;
+            box-shadow: 0 10px 25px rgba(13, 148, 136, 0.15);
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 12.5pt;
+            background-color: transparent;
+            border: none;
+            outline: none;
+            border-radius: 50px;
+            font-family: inherit;
+        }
+        
+        .clear-btn {
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px 16px 8px 0;
+            margin-right: 8px;
+            color: #64748b;
+            font-weight: bold;
+            transition: color 0.2s;
+            line-height: 1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .clear-btn:hover {
+            color: #0f172a;
+        }
+
+        .search-status {
+            margin-top: 12px;
+            font-size: 10.5pt;
+            color: #64748b;
+            padding-left: 15px;
+        }
+
+        /* Grammar Cards */
+        .grammar-list {
+            display: block;
+        }
+
+        .grammar-card {
+            background: #ffffff;
+            border-left: 6px solid #0d9488;
+            border-radius: 10px;
+            padding: 28px 32px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.01), 0 1px 3px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .grammar-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .rule-number {
+            background-color: #ccfbf1;
+            color: #0d9488;
+            font-weight: bold;
+            font-size: 11.5pt;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-right: 18px;
+        }
+
+        .rule-title {
+            font-size: 14.5pt;
+            font-weight: 600;
+            color: #0f172a;
+            margin: 0;
+        }
+
+        .section-label {
+            font-size: 11pt;
+            font-weight: bold;
+            color: #475569;
+            margin-top: 12px;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .poem-content {
+            font-size: 11.5pt;
+            color: #334155;
+            white-space: pre-line;
+            background-color: #f8fafc;
+            padding: 15px 20px;
+            border-radius: 6px;
+            border-left: 3px solid #cbd5e1;
+            margin-bottom: 15px;
+        }
+
+        .example-section {
+            background-color: #f0fdfa;
+            border-left: 3px solid #0d9488;
+            padding: 15px 20px;
+            border-radius: 6px;
+        }
+
+        .example-sentence {
+            font-family: 'Consolas', monospace, 'Pyidaungsu', sans-serif;
+            font-size: 11pt;
+            color: #0f172a;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .example-translation {
+            font-size: 11pt;
+            color: #475569;
+        }
+
+        /* No Results Box */
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 50px;
+            background: #ffffff;
+            border-radius: 10px;
+            color: #64748b;
+            font-size: 12pt;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.01);
+        }
+
+        footer {
+            text-align: center;
+            padding: 45px 20px;
+            color: #64748b;
+            font-size: 10pt;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 20px;
+        }
+        
+        /* Responsive Tweaks */
+        @media (max-width: 640px) {
+            .container {
+                margin: 20px auto;
+            }
+            .grammar-card {
+                padding: 20px 22px;
+            }
+            .card-header {
+                flex-direction: row;
+                align-items: center;
+            }
+            .rule-title {
+                font-size: 13pt;
+            }
+            .search-box {
+                padding: 12px 20px;
+                font-size: 11pt;
+            }
+            .clear-btn {
+                font-size: 22px;
+                padding: 6px 12px 6px 0;
+            }
+            header h1 {
+                font-size: 20pt;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .grammar-card {
+                padding: 16px 18px;
+            }
+            .poem-content, .example-section {
+                padding: 12px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Grammar (၂၃) မျိုးကို ကဗျာရွတ်ပြီး လေ့လာကြမယ်</h1>
+        <p>ကဗျာကနဦး သင်ခန်းစာများနှင့် လေ့လာရလွယ်ကူသော Academic ဥပမာစာကြောင်းများ</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Search Bar Section with Clear Button -->
+        <div class="search-container">
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" class="search-box" placeholder="ကဗျာခေါင်းစဉ်၊ နံပါတ်၊ ဥပမာစာသားများဖြင့် ရှာဖွေပါ..." aria-label="Grammar သင်ခန်းစာများကို ရှာဖွေရန်">
+                <button id="clearSearchBtn" class="clear-btn" aria-label="ရှာဖွေမှုကိုရှင်းလင်းရန်">✕</button>
+            </div>
+            <div id="searchStatus" class="search-status">သင်ခန်းစာအားလုံး (၂၃) ခုကို ပြသနေသည်။</div>
+        </div>
+
+        <!-- No Results Msg -->
+        <div id="noResults" class="no-results">
+            ရှာဖွေမှုနှင့် ကိုက်ညီသော Grammar သင်ခန်းစာ မတွေ့ရှိပါ။
+        </div>
+
+        <!-- Grammar Cards List -->
+        <div class="grammar-list" id="grammarList">
+            
+            <!-- (1) -->
+            <div class="grammar-card">
+                <div class="card-header">
+                    <span class="rule-number">(1)</span>
+                    <h2 class="rule-title">When = by the time</h2>
+                </div>
+                <div class="section-label">လေ့လာရန်ကဗျာ</div>
+                <div class="poem-content">By the time နဲ့ when ကိုကွယ်၊ ပြန်လှန်ပြောင်းရေးမယ်၊ ကျန်တာတွေကိုပြန်ကူးရေး၊ ကော်မာ , ထည့်လို့ပေး။</div>
+                <div class="section-label">ဥပမာစာကြောင်း (Example)</div>
+                <div class="example-section">
+                    <div class="example-sentence">By the time the professor arrived, the students had already entered the hall. / When the professor arrived, the students had already entered the hall.</div>
+                    <div class="example-translation"><strong>ဘာသာပြန်:</strong> ပါမောက္ခရောက်လာသောအချိန်တွင် ကျောင်းသားများသည် ခန်းမထဲသို့ ဝင်ရောက်နှင့်နေပြီးဖြစ်သည်။</div>
+                </div>
+            </div>
+
+            <!-- (2) -->
+            <div class="grammar-card">
+                <div class="card-header">
+                    <span class="rule-number">(2)</span>
+                    <h2 class="rule-title">When = Ving</h2>
+                </div>
+                <div class="section-label">လေ့လာရန်ကဗျာ</div>
+                <div class="poem-content">When ဝါကျကိုရှာလို့ကွယ်၊ Subject အထိဖယ်ပေးထား Verb ကို V1ပြောင်း ing နဲ့ပေါင်း၊ ကျန်တာတွေကိုပြန်ကူးရေး၊ ကော်မာထည့်လို့ပေး၊ Pronoun ကို Noun ပြောင်းလို့、 ကျန်တာပြန်ကူးစို့၊ တစ်ခါတစ်ရံ When အစား and, as, because များမေးထားတယ်လို့ သတိထား When-Vingမခက်သား၊ ရေးစို့လွယ်လွယ်လား။</div>
+                <div class="section-label">ဥပမာစာကြောင်း (Example)</div>
+                <div class="example-section">
+                    <div class="example-sentence">When she saw the test results, she smiled with joy. -> Seeing the test results, the girl smiled with joy.</div>
+                    <div class="example-translation"><strong>ဘာသာပြန်:</strong> စာမေးပွဲရလဒ်များကို မြင်လိုက်ရသောအခါ မိန်းကလေးသည် ဝမ်းသာအားရ ပြုံးလိုက်မိသည်။</div>
+                </div>
+            </div>
+
+            <!-- (3) -->
+            <div class="grammar-card">
+                <div class="card-header">
+                    <span class="rule-number">(3)</span>
+                    <h2 class="rule-title">It is / was who / that</h2>
+                </div>
+                <div class="section-label">လေ့လာရန်ကဗျာ</div>
+                <div class="poem-content">V1ကြိယာတွေ့သောအခါ It is နဲ့စပါ၊ V2ကြိယာတွေ့ရင်တော့ It was ရေးလိုက်ပေါ့။ လူပုဂ္ဂိုလ်များတွေ့သောအခါ who နဲ့ဆက်လိုက်ပါ၊ လူမဟုတ်ဘဲတွေ့ခဲ့လို့ that ဟုရေးကြစို့၊ ကျန်စကားလုံးများပြန်ရေးပေး၊ ရေးစို့လွယ်လွယ်လေး။</div>
+                <div class="section-label">ဥပမာစာကြောင်း (Example)</div>
+                <div class="example-section">
+                    <div class="example-sentence">Dr. Zaw Aung Htut discovered the solution. -> It was Dr. Zaw Aung Htut who discovered the solution.</div>
+                    <div class="example-translation"><strong>ဘာသာပြန်:</strong> ထိုအဖြေကို ရှာဖွေတွေ့ရှိခဲ့သူမှာ ဒေါက်တာဇော်အောင်ထွဋ် ဖြစ်သည်။</div>
+                </div>
+            </div>
+
+            <!-- (4) -->
+            <div class="grammar-card">
+                <div class="card-header">
+                    <span class="rule-number">(4)</span>
+                    <h2 class="rule-title">Double Negative Pattern</h2>
+                </div>
+                <div class="section-label">လေ့လာရန်ကဗျာ</div>
+                <div class="poem-content">There is / was no that / who not 
+V1ကြိယာပေးရင်ကွယ်၊ there is no စမယ်၊ V2ကြိယာပေးထားတော့ there was no ပေါ့။ မေးခွန်းထဲမှာ every ပါ၊ သူ့ကိုဖယ်လိုက်ကွာ၊ All the တွေ့လည်းဖြုတ်ထားကွဲ့ ပြန်မထည့်ရဘူးကွဲ့။ Sub ဖြစ်တဲ့နာမ်ပုဒ်ဟာ တစ်ခုကိန်းဖြစ်ရမှာ၊ who, that, where တို့သင့်ရာရွေး၊ နာမ်နောက်ကပ်လို့ပေး၊ ပေးထား Verb ကိုအကူခေါ် do, does, did လေးနော် not ထည့်ပေးကာရေးလို့ပေး ကျန်တာပြန်ကူးရေး။</div>
+                <div class="section-label">ဥပမာစာကြောင်း (Example)</div>
+                <div class="example-section">
+                    <div class="example-sentence">Every citizen loves peace. -> There is no citizen who does not love peace.</div>
+                    <div class="example-translation"><strong>ဘာသာပြန်:</strong> ငြိမ်းချမ်းရေးကို မချစ်မြတ်နိုးသော နိုင်ငံသားဟူ၍ မည်သူမျှမရှိပါ။</div>
+                </div>
+            </div>
+
+            <!-- (5) -->
+            <div class="grammar-card">
+                <div class="card-header">
+                    <span class="rule-number">(5)</span>
+                    <h2 class="rule-title">Noun in Apposition</h2>
+                </div>
+                <div class="section-label">လေ့လာရန်ကဗျာ</div>
+                <div class="poem-content">ဂုဏ်ရည်ပြကိုရွေးလို့ကွယ် Verb to be ထိဖယ်၊ ကျန်တဲ့နာမ်ကို မူတည်လို့ ဆိုင်ရာနာမ်နောက်ပို့၊ နာမ်တွေကြားမှာ ကော်မာခြား ရှေ့နောက်ချိန်ဆ သတိထား။</div>
+                <div class="section-label">ဥပမာစာကြောင်း (Example)</div>
+                <div class="example-section">
+                    <div class="example-sentence">Naypyitaw is the capital of Myanmar. It is growing rapidly. -> Naypyitaw, the capital of Myanmar, is growing rapidly.</div>
+                    <div class="example-translation"><strong>ဘာသာပြန်:</strong> မြန်မာနိုင်ငံ၏မြို့တော်ဖြစ်သော နေပြည်တော်သည် လျင်မြန်စွာ တိုးတက်စည်ကားလာနေသည်။</div>
+                </div>
+            </div>
+
+            <!-- (6) -->
+            <div class="grammar-card">
+                <div class="card-header">
+                    <span class="rule-number">(6)</span>
+                    <h2 class="rule-title">Neither nor</h2>
+                </div>
+                <div class="section-label">လေ့လာရန်ကဗျာ</div>
+                <div class="poem-content">မတူတာနှစ်ခုတွေ့ရင်ကွယ်၊ neither nor ဆက်မယ်၊ တူတာကိုတော့တစ်ခုထည့် စကားဆက်ဖြုတ်ခဲ့။ အဓိကကျတာကြိယာ no, not ဖြုတ်လိုက်ပါ။ ကတ္တား၊ ကြိယာ သေချာကြည့် ကိန်းကာလကိုညှိ။</div>
+                <div class="section-label">ဥပမာစာကြောင်း (Example)</div>
+                <div class="example-section">
+                    <div class="example-sentence">He does not play football. He does not watch tennis. -> He neither plays football nor watches tennis.</div>
+                    <div class="example-translation"><strong>ဘာသာပြန်:</strong> သူသည် ဘောလုံးလည်းမကစားသလို၊ တင်းနစ်လည်းမကြည့်ပါ။</div>
+                </div>
+            </div>
+
+            <!-- (7) -->
+            <div class="grammar-card">
+                <div class="card-header">
+                    <span class="rule-number">(7)</span>
+                    <h2 class="rule-title">Both and</h2>
+                </div>
+                <div class="section-label">လေ့လာရန်ကဗျာ</div>
+                <div class="poem-content">မတူတာနှစ်ခု တွေ့သောအခါ both and နဲ့ဆက်ပါ။ တူတာကိုတော့ တစ်ခုထည့် စကားဆက်ဖြုတ်ထားခဲ့။ ကတ္တား၊ ကြိယာ သေချာကြည့်၊ ကိန်းကာလကိုညှိ။</div>
+                <div class="section-label">ဥပမာစာကြောင်း (Example)</div>
+                <div class="example-section">
+                    <div class="example-sentence">She speaks English. She speaks Japanese. -> She speaks both English and Japanese.</div>
+                    <div class="example-translation"><strong>ဘာသာပြန်:</strong> သူမသည် အင်္ဂလိပ်ဘာသာစကားရော ဂျပန်ဘာသာစကားကိုပါ ပြောဆိုနိုင်သည်။</div>
+                </div>
+            </div>
+
+            <!-- (8) -->
+            <div class="grammar-card">
+                <div class="card-header">
+                    <span class="rule-number">(8)</span>
+                    <h2 class="rule-title">Not only but also</h2>
+                </div>
+                <div class="section-label">လေ့လာရန်ကဗျာ</div>
+                <div class="poem-content">မတူတာနှစ်ခုတွေ့သောအခါ not only but also ဆက်လိုက်ပါ။ တူတာကိုတော့တစ်ခုထည့် စကားဆက်ဖြုတ်ထားခဲ့၊ but also နောက်က subject ကြည့် ကိန်းကာလကိုညှိ၊ neither nor သာတွေ့ခဲ့က အငြင်းကြိယာပြုလုပ်ကြ။</div>
+                <div class="section-label">ဥပမာစာကြောင်း (Example)</div>
+                <div class="example-section">
+                    <div class="example-sentence">The software is efficient. It is also secure. -> The software is not only efficient but also secure.</div>
+                    <div class="example-translation"><strong>ဘာသာပြန်:</strong> ဤဆော့ဖ်ဝဲသည် လုပ်ဆောင်ချက် ကောင်းမွန်ရုံတင်မကဘဲ စိတ်ချလုံခြုံမှုလည်း ရှိသည်။</div>
+                </div>
+            </div>
+
+            <!-- (9) -->
+            <div class="grammar-card">
+                <div class="card-header">
+                    <span class="rule-number">(9)</span>
+                    <h2 class="rule-title">Although In spite of</h2>
+                </div>
+                <div class="section-label">လေ့လာရန်ကဗျာ</div>
+                <div class="poem-content">Although နေရာ In spite လာ subject တူသလားကွာ၊ တူသော subject တစ်ခုဖျက် Although ဝါကျဆက်၊ Although ဆက်မှ Verb ကိုကွယ် V4ပြင်ရေးမယ်၊ နောက်ဝါကျကိုပြန်ကူးရေး ကော်မာထည့်လို့ပေး။</div>
+                <div class="section-label">ဥပမာစာကြောင်း (Example)</div>
+                <div class="example-section">
+                    <div class="example-sentence">Although he worked hard, he failed the exam. -> In spite of working hard, he failed the exam.</div>
+                    <div class="example-translation"><strong>ဘာသာပြန်:</strong> ကြိုးစားပမ်းစား လုပ်ကိုင်ခဲ့သော်လည်း စာမေးပွဲ ကျရှုံးခဲ့ရသည်။</div>
+                </div>
+            </div>
+
+            <!-- (10) -->
+            <div class="grammar-card">
+                <div class="card-header">
+                    <span class="rule-number">(10)</span>
+                    <h2 class="rule-title">In spite of Although</h2>
+                </div>
+                <div class="section-label">လေ့လာရန်ကဗျာ</div>
+                <div class="poem-content">In spite နေရာ Although လာနောက်ကျ subject ရှေ့ပို့ပါ၊ ing ကိုမူရင်းပြောင်း ကော်မာထည့်လို့ပေါင်း၊ ရှေ့ပို့ subject အကဲဖြတ် နောက်ဝါကျမှာ နာမ်စားကပ်။</div>
+                <div class="section-label">ဥပမာစာကြောင်း (Example)</div>
+                <div class="example-section">
+                    <div class="example-sentence">In spite of being tired, they finished the project. -> Although they were tired, they finished the project.</div>
+                    <div class="example-translation"><strong>ဘာသာပြန်:</strong> မောပန်းနေကြသော်လည်း သူတို့သည် ပရောဂျက်ကို ပြီးစီးအောင် လုပ်ဆောင်ခဲ့ကြသည်။</div>
+                </div>
+            </div>
+
+            <!-- (11) -->
+            <div class="grammar-card">
+                <div class="card-header">
+                    <span class="rule-number">(11)</span>
+                    <h2 class="rule-title">Too to > Not enough to</h2>
+                </div>
+                <div class="section-label">လေ့လာရန်ကဗျာ</div>
+                <div class="poem-content">Too ကိုဖယ်လို့ not ထည့်ကာ Adjective (adverb) ကိုရှာ၊ ပြောင်းပြန်စကားလုံးပြန်၍သုံး သူ့နောက် enough ထည့်လိုက်ဦး။ V2 ကြိယာတွေ့ရင်ကွယ် did ကူခေါ်၍ သုံးရမယ်၊ စာကြောင်းကြည့်ကာသေချာရေး not enough to လွယ်လွယ်လေး။</div>
+                <div class="section-label">ဥပမာစာကြောင်း (Example)</div>
+                <div class="example-section">
+                    <div class="example-sentence">The tea is too hot to drink. -> The tea is not cool enough to drink.</div>
+                    <div class="example-translation"><strong>ဘာသာပြန်:</strong> လက်ဖက်ရည်က သောက်ရန် အလွန်ပူလွန်းနေသည်။ (သောက်ရန် လုံလောက်စွာ မအေးသေးပါ)</div>
+                </div>
+            </div>
+
+            <!-- (12) -->
+            <div class="grammar-card">
+                <div class="card-header">
+                    <span class="rule-number">(12)</span>
+                    <h2 class="rule-title">Not enough to > too to</h2>
+                </div>
+                <div class="section-label">လေ့လာရန်ကဗျာ</div>
+                <div class="poem-content">Not ကိုဖယ်လို့ too ထည့်ကာ Adjective (adverb) ကိုရှာ၊ ပြောင်းပြန်စကားလုံးပြောင်း၍သုံး enough ဖြုတ်လိုက်ဦး၊ did ကူသုံးလို့တွေ့ရင်ကွယ် V2 လို့ပြင်မယ်၊ စာကြောင်းကြည့်ကာသေချာရေး too to မခက်သေး။</div>
+                <div class="section-label">ဥပမာစာကြောင်း (Example)</div>
+                <div class="example-section">
+                    <div class="example-sentence">The box is not light enough to carry. -> The box is too heavy to carry.</div>
+                    <div class="example-translation"><strong>ဘာသာပြန်:</strong> သေတ္တာက သယ်ဆောင်ရန် မပေါ့လှပါ။ (သယ်ဆောင်ရန် အလွန်လေးလွန်းနေသည်)</div>
+                </div>
+            </div>
+
+            <!-- (13) -->
+            <div class="grammar-card">
+                <div class="card-header">
+                    <span class="rule-number">(13)</span>
+                    <h2 class="rule-title">Too to > so that</h2>
+                </div>
+                <div class="section-label">လေ့လာရန်ကဗျာ</div>
+                <div class="poem-content">Subject တူသောဝါကျမှာ too ကို so ပြောင်းပါ၊ adjective နောက်မှာ that ထည့်ပေး to ကိုဖြုတ်၍ရေး၊ ထို to နေရာအစားမှာ Subject ပြန်ထည့်ပါ၊ subject နောက်ကကြိယာများ အငြင်းပုံစံထား။
+Subject မတူဝါကျမှာ too ကို so ပြောင်းပါ၊ Adjective နောက်တွင် that ထည့်လို့ကျန်တာပြန်ကူးစို့၊ Object အား Subject ထား၊ အငြင်းကြိယာရေးစို့လား၊ V1ရှေ့က to ဖြုတ်ပေး Object သင့်ရာနောက်ဆုံးရေး။</div>
+                <div class="section-label">ဥပမာစာကြောင်း (Example)</div>
+                <div class="example-section">
+                    <div class="example-sentence">He is too weak to walk. -> He is so weak that he cannot walk.</div>
+                    <div class="example-translation"><strong>ဘာသာပြန်:</strong> သူသည် လမ်းမလျှောက်နိုင်လောက်အောင် အားအင်ချည့်နဲ့လွန်းနေသည်။</div>
+                </div>
+            </div>
+
+            <!-- (14) -->
+            <div class="grammar-card">
+                <div class="card-header">
+                    <span class="rule-number">(14)</span>
+                    <h2 class="rule-title">If > Unless</h2>
+                </div>
+                <div class="section-label">လေ့လာရန်ကဗျာ</div>
+                <div class="poem-content">If ရဲ့နေရာ Unless လာပုံသေမှတ်ထားပါ၊ ကြိယာကိုသေချာကြည့် ကြောင်းကျိုးညီအောင်ညှိ။ If clause Verb ဟာ P (အဟုတ်ဝါကျ) ဖြစ်လျှင် Main clause Verb ကိုပြောင်းပြန်ပြင်။ If clause Verb ဟာ N (အငြင်းဝါကျ) ဖြစ်က အဲဒီ Verb ကို P ပြင်ကြ။
+P = positive (အဟုတ်ဝါကျ)၊ N = negative (အငြင်းဝါကျ)</div>
+                <div class="section-label">ဥပမာစာကြောင်း (Example)</div>
+                <div class="example-section">
+                    <div class="example-sentence">If you do not study hard, you will fail. -> Unless you study hard, you will fail.</div>
+                    <div class="example-translation"><strong>ဘာသာပြန်:</strong> အကယ်၍ သင်စာမကြိုးစားလျှင် စာမေးပွဲကျလိမ့်မည်။</div>
+                </div>
+            </div>
+
+            <!-- (15) -->
+            <div class="grammar-card">
+                <div class="card-header">
+                    <span class="rule-number">(15)</span>
+                    <h2 class="rule-title">Unless > If</h2>
+                </div>
+                <div class="section-label">လေ့လာရန်ကဗျာ</div>
+                <div class="poem-content">Unless နေရာ If လာ အကူကြိယာခေါ်လိုက်ပါ၊ not ထည့်ပေးရမှာ၊ ကျန်တာတွေပြန်ကူးရေး ကော်မာထည့်လို့ပေး။</div>
+                <div class="section-label">ဥပမာစာကြောင်း (Example)</div>
+                <div class="example-section">
+                    <div class="example-sentence">Unless it rains, we will play match. -> If it does not rain, we will play match.</div>
+                    <div class="example-translation"><strong>ဘာသာပြန်:</strong> မိုးမရွာဘူးဆိုလျှင် ကျွန်ုပ်တို့ ပွဲကစားကြမည်။</div>
+                </div>
+            </div>
+
+            <!-- (16) -->
+            <div class="grammar-card">
+                <div class="card-header">
+                    <span class="rule-number">(16)</span>
+                    <h2 class="rule-title">Parallel Structure (The + D2 + S + V)</h2>
+                </div>
+                <div class="section-label">လေ့လာရန်ကဗျာ</div>
+                <div class="poem-content">If, because စကားဆက်များ ဖြုတ်လိုက်တော့ The + D2 နဲ့ စရေးပေါ့။ ထိုသို့ D2 ရေးပြီးခါ Subject Verb ကပ်လိုက်ပါ။ ကော်မာထည့်ကာ နောက်စာကြောင်း ရှေ့ပုံစံအတိုင်း လိုက်၍ပြောင်း။
+The more ရေးလိုက်ကြ၊ အငြင်းဝါကျဖြစ်သောအခါ not ဖြုတ် the less ရေးရမှာ...</div>
+                <div class="section-label">ဥပမာစာကြောင်း (Example)</div>
+                <div class="example-section">
+                    <div class="example-sentence">If you read more, you will know more. -> The more you read, the more you know.</div>
+                    <div class="example-translation"><strong>ဘာသာပြန်:</strong> စာဖတ်လေလေ၊ ဗဟုသုတ တိုးပွားလေလေ ဖြစ်သည်။</div>
+                </div>
+            </div>
+
+            <!-- (17) -->
+            <div class="grammar-card">
+                <div class="card-header">
+                    <span class="rule-number">(17)</span>
+                    <h2 class="rule-title">Relative Pronoun</h2>
+                </div>
+                <div class="section-label">လေ့လာရန်ကဗျာ</div>
+                <div class="poem-content">Subject ဟာ လူဖြစ်လာ၊ Who နဲ့ ဆက်လိုက်ပါ။ Objective ဟာ လူဖြစ်တော့ Whom နဲ့ ဆက်လိုက်ပေါ့။ ပိုင်ဆိုင်မှုကိုဖော်ပြလို၊ Whose နဲ့ဆက်ပါဆို။ Subject, Object လူမဟုတ်၊ which, that ဆက်လိုက်စို့။ အရာ၀တ္ထု ဖော်ပြပေး what နဲ့ ဆက်လို့ရေး။</div>
+                <div class="section-label">ဥပမာစာကြောင်း (Example)</div>
+                <div class="example-section">
+                    <div class="example-sentence">The man who called you is my uncle. / The book which you gave me is interesting.</div>
+                    <div class="example-translation"><strong>ဘာသာပြန်:</strong> သင့်ကို ဖုန်းခေါ်ခဲ့သောသူမှာ ကျွန်ုပ်၏ဦးလေး ဖြစ်သည်။ / သင်ပေးသောစာအုပ်သည် စိတ်ဝင်စားစရာကောင်းသည်။</div>
+                </div>
+            </div>
+
+            <!-- (18) -->
+            <div class="grammar-card">
+                <div class="card-header">
+                    <span class="rule-number">(18)</span>
+                    <h2 class="rule-title">Article (A-An-The) သုံးနည်း</h2>
+                </div>
+                <div class="section-label">လေ့လာရန်ကဗျာ</div>
+                <div class="poem-content">ရေတွက်ရတဲ့ နာမ်ရှေ့မှာ A ကိုသုံးကြပါ၊ (အ) အသံပါတဲ့ နာမ်ရှေ့တော့ An ကို သုံးကြပေါ့။ မြစ်၊ ပင်လယ်နဲ့ သမုဒ္ဒရာ၊ ကျွန်းစု တောင်တွေပါ၊ သတင်းစာ၊ ဟိုတယ်၊ နိုင်ငံများ၊ ရုပ်ရှင်၊ ဇာတ်ရုံ မှတ်ကာထား။ လောကကြီးမှာ တစ်ခုတည်းပါ နေ၊ လ၊ မြေကြီး၊ ကောင်းကင်ပြာ၊ အားလုံးရှေ့မှာ The ကိုသုံး မှတ်ကြအလွယ်ဆုံး။</div>
+                <div class="section-label">ဥပမာစာကြောင်း (Example)</div>
+                <div class="example-section">
+                    <div class="example-sentence">He eats an apple every day. The sun rises in the east.</div>
+                    <div class="example-translation"><strong>ဘာသာပြန်:</strong> သူသည် နေ့တိုင်း ပန်းသီးတစ်လုံးစားသည်။ နေသည် အရှေ့အရပ်မှ ထွက်ပြူလာသည်။</div>
+                </div>
+            </div>
+
+            <!-- (19) -->
+            <div class="grammar-card">
+                <div class="card-header">
+                    <span class="rule-number">(19)</span>
+                    <h2 class="rule-title">V-1 ပုံစံ ရေးနည်း</h2>
+                </div>
+                <div class="section-label">လေ့လာရန်ကဗျာ</div>
+                <div class="poem-content">V-1 ပုံစံရေးနည်းကွာ၊ အားလုံးသိအောင် ပြောပြမှာ၊ Subject နောက်မှာ V-1 ကပ် ရိုးရိုးဝါကျမှတ်။ Subject ပြီးတော့ do, does လာ not လေး ကပ်လိုက်ပါ၊ ကပ်ပြီး V-1 တပ်၊ အငြင်းဝါကျမှတ်။ Do, Does လေးနဲ့ Subject မှာ V-1 လေးလည်း လိုက်ရမှာ။ နောက်ဆုံးမှာ (?) တပ်၊ မေးခွန်းဝါကျမှတ်။</div>
+                <div class="section-label">ဥပမာစာကြောင်း (Example)</div>
+                <div class="example-section">
+                    <div class="example-sentence">They understand the lecture. / They do not understand the lecture. / Do they understand the lecture?</div>
+                    <div class="example-translation"><strong>ဘာသာပြန်:</strong> သူတို့ သင်ခန်းစာကို နားလည်ကြသည်။ / သူတို့ နားမလည်ကြပါ။ / သူတို့ နားလည်ကြပါသလား။</div>
+                </div>
+            </div>
+
+            <!-- (20) -->
+            <div class="grammar-card">
+                <div class="card-header">
+                    <span class="rule-number">(20)</span>
+                    <h2 class="rule-title">W.H မေးခွန်းပုံစံ ပြောင်းနည်း</h2>
+                </div>
+                <div class="section-label">လေ့လာရန်ကဗျာ</div>
+                <div class="poem-content">ဘာမေးတာလည်း အရင်ကြည့်ပါ၊ W.H question စရေးမှာ၊ Helping ပါရင် ရှေ့ပို့ရ ကျန်တာကူးလိုက်ကြ။ Who နဲ့ Which နဲ့ သုံးရင်ကွာ နောက်က Noun ကပ်ပါ၊ Helping မပါရင် ခေါ်မှာပေါ့ V-to-do ကိုတော့။ Does ကိုရှေ့ကသုံးတဲ့အခါ Verb က (s) ကို ဖြုတ်ရမှာ၊ did ကိုသာသုံးရင်တော့ V1 ပြောင်းမှာပေါ့။</div>
+                <div class="section-label">ဥပမာစာကြောင်း (Example)</div>
+                <div class="example-section">
+                    <div class="example-sentence">He lives in Yangon. -> Where does he live?</div>
+                    <div class="example-translation"><strong>ဘာသာပြန်:</strong> သူသည် ရန်ကုန်မြို့တွင် နေထိုင်သည်။ -> သူ ဘယ်မှာ နေထိုင်သလဲ။</div>
+                </div>
+            </div>
+
+            <!-- (21) -->
+            <div class="grammar-card">
+                <div class="card-header">
+                    <span class="rule-number">(21)</span>
+                    <h2 class="rule-title">Preposition အသုံးပြုနည်း</h2>
+                </div>
+                <div class="section-label">လေ့လာရန်ကဗျာ</div>
+                <div class="poem-content">နာရီရှေ့မှာ at သုံးပါ၊ မွန်းတည့်၊ အရုဏ်၊ ညလည်းပါ၊ နေ့တွေရှေ့မှာ on သုံးတော့၊ နှစ်၊ လ အမည် in နဲ့ပေါ့။ စတင်တဲ့အချိန် form သုံးမှာ ထွက်ခွာအရပ်လည်းပါ၊ ကြာတဲ့အချိန် for သုံးတော့၊ နိုင်ငံ၊ မြို့ရွာ in နဲ့ပေါ့။ အရပ်ဌာနရှေ့နားမှာ at ကို သုံးလိုက်ပါ၊ စီးလို့ရတဲ့ယာဉ်တွေတော့ by နဲ့တွဲမှာပေါ့။</div>
+                <div class="section-label">ဥပမာစာကြောင်း (Example)</div>
+                <div class="example-section">
+                    <div class="example-sentence">The class starts at 9 AM on Monday in Myanmar.</div>
+                    <div class="example-translation"><strong>ဘာသာပြန်:</strong> မြန်မာနိုင်ငံရှိ သင်တန်းအတန်းများကို တနင်္လာနေ့ နံနက် ၉ နာရီတွင် စတင်သည်။</div>
+                </div>
+            </div>
+
+            <!-- (22) -->
+            <div class="grammar-card">
+                <div class="card-header">
+                    <span class="rule-number">(22)</span>
+                    <h2 class="rule-title">V-ing ပုံစံ ရေးနည်း</h2>
+                </div>
+                <div class="section-label">လေ့လာရန်ကဗျာ</div>
+                <div class="poem-content">Subject ပြီးတော့ am, is, are ၊ ing လေး တွဲလိုက်ပါ၊ ရေးပါ မှတ်ပါ ပုံစံများ ing တဲ့လား။ Subject ပြီးတော့ am, is, are ၊ not လည်း လိုက်ခဲ့ပါ၊ ing ကို ရေးပါလား၊ အငြင်းဝါကျများ။ Is နဲ့ Are ကို ရှေ့မှာတည် Subject-ing နောက်ဆုံးမှာ (?) ထား အမေးဝါကျများ။</div>
+                <div class="section-label">ဥပမာစာကြောင်း (Example)</div>
+                <div class="example-section">
+                    <div class="example-sentence">The researchers are conducting an experiment. / They are not conducting an experiment.</div>
+                    <div class="example-translation"><strong>ဘာသာပြန်:</strong> သုတေသီများသည် လက်တွေ့စမ်းသပ်မှုတစ်ခုကို ပြုလုပ်နေကြသည်။</div>
+                </div>
+            </div>
+
+            <!-- (23) -->
+            <div class="grammar-card">
+                <div class="card-header">
+                    <span class="rule-number">(23)</span>
+                    <h2 class="rule-title">V-2 ပုံစံရေးနည်း</h2>
+                </div>
+                <div class="section-label">လေ့လာရန်ကဗျာ</div>
+                <div class="poem-content">Subject-V 2 တွဲရေးမည်၊ ရိုးရိုးဝါကျဖြစ်ပါသည်၊ Subject-did not-V1 တော့ အငြင်းဝါကျဖြစ်မှာပေါ့။ Did ကို ရှေ့ကရေးရမည် Subject-V1 လိုက်ပါသည်၊ (?) ကို နောက်ဆုံးတော့ V2 မေးခွန်း ဖြစ်မှာပေါ့။</div>
+                <div class="section-label">ဥပမာစာကြောင်း (Example)</div>
+                <div class="example-section">
+                    <div class="example-sentence">The committee submitted the report yesterday. / The committee did not submit the report.</div>
+                    <div class="example-translation"><strong>ဘာသာပြန်:</strong> ကော်မတီသည် မနေ့က အစီရင်ခံစာကို တင်ပြခဲ့သည်။</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Zaw Aung Htut. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const searchInput = document.getElementById('searchInput');
+        const clearBtn = document.getElementById('clearSearchBtn');
+        const searchStatus = document.getElementById('searchStatus');
+        const noResultsDiv = document.getElementById('noResults');
+        const grammarCards = document.querySelectorAll('.grammar-card');
+        
+        // Core search function
+        function performSearch() {
+            const keyword = searchInput.value.toLowerCase().trim();
+            let visibleCount = 0;
+            
+            grammarCards.forEach(card => {
+                const title = card.querySelector('.rule-title').innerText.toLowerCase();
+                const num = card.querySelector('.rule-number').innerText.toLowerCase();
+                const poem = card.querySelector('.poem-content').innerText.toLowerCase();
+                const example = card.querySelector('.example-sentence').innerText.toLowerCase();
+                const translation = card.querySelector('.example-translation').innerText.toLowerCase();
+                
+                const isMatch = title.includes(keyword) || num.includes(keyword) || 
+                                poem.includes(keyword) || example.includes(keyword) || 
+                                translation.includes(keyword);
+                
+                if (keyword === "" || isMatch) {
+                    card.style.display = "block";
+                    if (isMatch) visibleCount++;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+            
+            // Special case: if keyword is empty, we show all, so visibleCount becomes total cards
+            if (keyword === "") {
+                visibleCount = grammarCards.length;
+                searchStatus.innerText = `သင်ခန်းစာအားလုံး (၂၃) ခုကို ပြသနေသည်။`;
+            } else {
+                searchStatus.innerText = `ရှာဖွေမှုရလဒ် ပတ်သက်သော သင်ခန်းစာ (${visibleCount}) ခုတွေ့ရှိသည်။`;
+            }
+            
+            // Show/hide no results message
+            if (visibleCount === 0 && keyword !== "") {
+                noResultsDiv.style.display = "block";
+            } else {
+                noResultsDiv.style.display = "none";
+            }
+        }
+        
+        // Clear search input and reset view
+        function clearSearch() {
+            searchInput.value = "";
+            performSearch();     // re-run search with empty keyword
+            searchInput.focus();
+        }
+        
+        // Event listeners
+        searchInput.addEventListener('keyup', performSearch);
+        clearBtn.addEventListener('click', clearSearch);
+        
+        // Initial state: all cards visible (searchStatus already set via HTML, but sync)
+        // Ensure on page load it's consistent
+        window.addEventListener('DOMContentLoaded', () => {
+            // set initial visible count (all cards)
+            searchStatus.innerText = `သင်ခန်းစာအားလုံး (၂၃) ခုကို ပြသနေသည်။`;
+            noResultsDiv.style.display = "none";
+        });
+    </script>
+</body>
+</html>
